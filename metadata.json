@@ -1,0 +1,6 @@
+{
+  "name": "RigGate",
+  "description": "Pre-flight specification and configuration auditor for robotics builders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

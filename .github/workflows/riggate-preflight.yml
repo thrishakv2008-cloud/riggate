@@ -1,0 +1,75 @@
+# RigGate Pre-Flight Gate — runs BEFORE check_urdf, Xacro expansion, or simulation jobs.
+# Static configuration check only — not a certified safety controller.
+name: RigGate Pre-Flight Gate
+
+on:
+  pull_request:
+    paths:
+      - '**/*.urdf'
+      - '**/*.xacro'
+      - '**/*.yaml'
+      - '**/*.yml'
+      - '**/*.json'
+      - 'src/**'
+      - 'cli/**'
+      - 'tests/**'
+      - '.github/workflows/riggate-preflight.yml'
+  push:
+    branches:
+      - main
+
+jobs:
+  riggate-static-gate:
+    name: RigGate Deterministic Pre-Flight
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run automated unit & fixture test suite
+        run: npm test
+
+      - name: Type-check & production build
+        run: |
+          npm run lint
+          npm run build
+
+      - name: Run headless RigGate audit (replace fixture with your robot spec before check_urdf / xacro / sim)
+        run: |
+          npm run audit -- --fixture rover-clean-baseline \
+            --fail-on-warn \
+            --json-out riggate-out/riggate-audit.json \
+            --md-out riggate-out/riggate-report.md \
+            --pr-md-out riggate-out/riggate-pr-checklist.md
+          # Example for a real robot PR:
+          # npm run audit -- path/to/robot.urdf \
+          #   --controller path/to/controllers.yaml \
+          #   --task "Move 1.0 kg payload at 0.5 m/s" \
+          #   --json-out riggate-out/riggate-audit.json \
+          #   --md-out riggate-out/riggate-report.md \
+          #   --pr-md-out riggate-out/riggate-pr-checklist.md
+
+      - name: Attach Markdown checklist to GitHub job summary
+        if: always()
+        run: |
+          if [ -f riggate-out/riggate-pr-checklist.md ]; then
+            cat riggate-out/riggate-pr-checklist.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload RigGate audit artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: riggate-preflight-artifacts
+          path: riggate-out/
+          if-no-files-found: ignore

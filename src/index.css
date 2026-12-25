@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* URDF Hub high-contrast dark engineering palette */
+  --color-bench-bg: #05070a;
+  --color-bench-grid: rgba(148, 163, 184, 0.032);
+  --color-bench-grid-major: rgba(148, 163, 184, 0.06);
+  --color-bench-panel: #0a0e14;
+  --color-bench-panel-solid: #0a0e14;
+  --color-bench-elevated: #0f151e;
+  --color-bench-line: rgba(255, 255, 255, 0.1);
+  --color-bench-line-strong: rgba(255, 255, 255, 0.2);
+
+  --color-ink-primary: #f4f7fb;
+  --color-ink-secondary: #a8b5c5;
+  --color-ink-muted: #7c8b9f;
+
+  --color-accent: #22d3ee;
+  --color-accent-hover: #38e2f8;
+
+  --color-verdict-block: #f43f5e;
+  --color-verdict-warn: #f59e0b;
+  --color-verdict-pass: #10b981;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: var(--color-bench-bg);
+  color: var(--color-ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bench-bg);
+  background-image:
+    linear-gradient(to right, var(--color-bench-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-bench-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-bench-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-bench-grid) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+  overflow-x: clip;
+}
+
+.bench-panel {
+  background: var(--color-bench-panel);
+  border: 1px solid var(--color-bench-line);
+}
+
+.bench-topbar {
+  background: rgba(5, 7, 10, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-bench-line);
+}
+
+.bench-field {
+  background: #070a0f;
+  border: 1px solid var(--color-bench-line);
+}
+
+.bench-field:focus-within,
+.bench-field:focus {
+  border-color: rgba(34, 211, 238, 0.65);
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, 0.85);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp custom scrollbars for code panes and findings list */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.34);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+
+  #print-summary-sheet {
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+
+  #print-summary-sheet * {
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  #print-summary-sheet .print-muted {
+    color: #475569 !important;
+  }
+}
